@@ -21,20 +21,6 @@ export default function Header() {
               GlistenFind
             </span>
           </Link>
-          <nav className="hidden items-center space-x-6 text-sm font-medium md:flex">
-            <Link
-              href="#"
-              className="transition-colors hover:text-foreground/80 text-foreground/60"
-            >
-              Business type
-            </Link>
-            <Link
-              href="#"
-              className="transition-colors hover:text-foreground/80 text-foreground/60"
-            >
-              Location
-            </Link>
-          </nav>
         </div>
 
         <div className="flex flex-1 items-center justify-end space-x-4">
@@ -66,11 +52,7 @@ export default function Header() {
                         <span className="font-bold font-headline text-lg">GlistenFind</span>
                     </Link>
                 </div>
-                <nav className="flex flex-col space-y-4 py-4">
-                  <Link href="#" className="text-lg">Business type</Link>
-                  <Link href="#" className="text-lg">Location</Link>
-                </nav>
-                <div className="mt-auto flex flex-col space-y-2">
+                <div className="mt-auto flex flex-col space-y-2 pt-4">
                     <Button variant="ghost">Sign in</Button>
                     <Button>Register</Button>
                 </div>
