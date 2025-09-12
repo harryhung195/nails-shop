@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from 'react';
 import Image from 'next/image';
 import {
   ChevronRight,
@@ -20,8 +23,11 @@ import FilterSidebar from '@/components/filter-sidebar';
 import SalonCard from '@/components/salon-card';
 import AiSuggestion from '@/components/ai-suggestion';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import MapView from '@/components/map-view';
 
 export default function Home() {
+  const [isMapOpen, setMapOpen] = useState(false);
+
   return (
     <div className="flex min-h-screen flex-col">
       <Header />
@@ -62,7 +68,7 @@ export default function Home() {
                   </SelectContent>
                 </Select>
               </div>
-              <Button variant="outline" className="hidden sm:inline-flex bg-white">
+              <Button variant="outline" className="hidden sm:inline-flex bg-white" onClick={() => setMapOpen(true)}>
                 <Map className="mr-2 h-4 w-4" />
                 View on map
               </Button>
@@ -97,6 +103,7 @@ export default function Home() {
         </div>
       </main>
       <Footer />
+      <MapView open={isMapOpen} onOpenChange={setMapOpen} />
     </div>
   );
 }
