@@ -1,7 +1,17 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Sparkles, Twitter, Instagram, Facebook } from 'lucide-react';
+import { Sparkles, Twitter, Instagram, Facebook, Apple } from 'lucide-react';
+
+const GooglePlayIcon = (props: React.SVGProps<SVGSVGElement>) => (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" {...props}>
+        <path fill="#4CAF50" d="M316.5 261.3l-105.3 105.3 194.3 112.2c2.4-1.3 4.8-2.7 7-4.3l-96-213.2z" />
+        <path fill="#F44336" d="M412.3 36.3L96.8 249.5l219.7 11.8 95.8-225z" />
+        <path fill="#FFC107" d="M96.8 249.5l-95 54.3c2.4 4.3 5.4 8.4 8.9 12.2l86.1-66.5z" />
+        <path fill="#2196F3" d="M316.5 261.3L96.8 249.5l-86.1 66.5c-21.7-44.5-21.7-95.3 0-139.8L96.8 249.5z" />
+    </svg>
+);
+
 
 export default function Footer() {
   return (
@@ -51,8 +61,20 @@ export default function Footer() {
               <Button type="submit">Subscribe</Button>
             </form>
             <div className="flex space-x-4 mt-6">
-                <Button variant="outline" className="bg-white">App Store</Button>
-                <Button variant="outline" className="bg-white">Google Play</Button>
+                <Button variant="outline" className="bg-white flex items-center gap-2">
+                    <Apple className="h-5 w-5"/> 
+                    <div>
+                        <p className="text-xs -mb-1">Download on the</p>
+                        <p className="font-semibold">App Store</p>
+                    </div>
+                </Button>
+                <Button variant="outline" className="bg-white flex items-center gap-2">
+                    <GooglePlayIcon className="h-5 w-5" />
+                    <div>
+                        <p className="text-xs -mb-1">GET IT ON</p>
+                        <p className="font-semibold">Google Play</p>
+                    </div>
+                </Button>
             </div>
           </div>
         </div>
