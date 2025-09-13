@@ -107,7 +107,9 @@ export default function Header() {
               <Button asChild variant="ghost">
                 <Link href="/sign-in">Sign in</Link>
               </Button>
-              <Button>Register</Button>
+              <Button asChild>
+                <Link href="/sign-up">Register</Link>
+              </Button>
             </nav>
             <Sheet>
               <SheetTrigger asChild>
@@ -128,7 +130,7 @@ export default function Header() {
                        <Button asChild variant="ghost">
                         <Link href="/sign-in">Sign in</Link>
                        </Button>
-                      <Button>Register</Button>
+                      <Button asChild><Link href="/sign-up">Register</Link></Button>
                   </div>
                 </div>
               </SheetContent>

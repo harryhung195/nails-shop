@@ -127,7 +127,7 @@ export default function AuthForm() {
             <SocialLogins />
             <p className="mt-6 text-center text-sm text-muted-foreground">
               Don&apos;t have an account?{' '}
-              <Link href="#" className="font-semibold text-primary hover:underline">
+              <Link href="/sign-up" className="font-semibold text-primary hover:underline">
                 Register
               </Link>
             </p>
