@@ -19,3 +19,5 @@ export interface BusinessTypeDef {
   name: BusinessType;
   icon: LucideIcon;
 }
+
+export type SortBy = 'popular' | 'rating' | 'distance';

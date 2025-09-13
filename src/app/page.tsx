@@ -24,12 +24,13 @@ import SalonCard from '@/components/salon-card';
 import AiSuggestion from '@/components/ai-suggestion';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import MapView from '@/components/map-view';
-import type { BusinessType } from '@/lib/types';
+import type { BusinessType, Salon } from '@/lib/types';
 
 
 export default function Home() {
   const [isMapOpen, setMapOpen] = useState(false);
   const [businessType, setBusinessType] = useState<BusinessType>('Nail Salons');
+  const [sortBy, setSortBy] = useState('popular');
 
   const onBusinessTypeChange = (type: BusinessType) => {
     setBusinessType(type);
@@ -54,7 +55,23 @@ export default function Home() {
     }
   }
 
-  const currentSalons = getCurrentSalons();
+  const sortSalons = (salons: Salon[]) => {
+    switch (sortBy) {
+      case 'rating':
+        return [...salons].sort((a, b) => b.rating - a.rating);
+      case 'distance':
+        return [...salons].sort((a, b) => {
+            const distA = parseFloat(a.distance.split(' ')[0]);
+            const distB = parseFloat(b.distance.split(' ')[0]);
+            return distA - distB;
+        });
+      case 'popular':
+      default:
+         return [...salons].sort((a, b) => b.reviewCount - a.reviewCount);
+    }
+  };
+
+  const currentSalons = sortSalons(getCurrentSalons());
   const pageTitle = `${businessType} in Sunshine North`;
   const exploreCount = currentSalons.length;
 
@@ -88,14 +105,14 @@ export default function Home() {
           <div className="mb-6 flex items-center justify-between">
             <div className="flex items-center gap-4">
               <div className="hidden items-center gap-2 sm:flex">
-                <Select defaultValue="popular">
+                <Select defaultValue={sortBy} onValueChange={setSortBy}>
                   <SelectTrigger className="w-[180px] bg-white">
                     <SelectValue placeholder="Sort by" />
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="popular">Popular</SelectItem>
                     <SelectItem value="rating">Rating</SelectItem>
-                    <SelectItem value="newest">Newest</SelectItem>
+                    <SelectItem value="distance">Distance</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
