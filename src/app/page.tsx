@@ -16,7 +16,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { salons, hairSalons, beautySalons, massageSalons, barbershops } from '@/lib/data';
+import { salons, hairSalons, beautySalons, massageSalons, barbershops, spas } from '@/lib/data';
 import Header from '@/components/layout/header';
 import Footer from '@/components/layout/footer';
 import FilterSidebar from '@/components/filter-sidebar';
@@ -47,6 +47,8 @@ export default function Home() {
         return massageSalons;
       case 'Barbershops':
         return barbershops;
+       case 'Spas':
+        return spas;
       default:
         return salons;
     }

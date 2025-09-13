@@ -179,3 +179,28 @@ export const hairSalons: Salon[] = [
 ];
 
 export const barbershops: Salon[] = [];
+
+export const spas: Salon[] = [
+    {
+        id: 'spa-1',
+        name: 'Urban Oasis Spa',
+        rating: 4.9,
+        reviewCount: 300,
+        location: '900 Wellness Way, Melbourne',
+        services: ['Sauna', 'Steam Room', 'Hydrotherapy'],
+        distance: '3.5 km away',
+        imageUrl: 'https://picsum.photos/seed/spa1/600/400',
+        imageHint: 'modern spa interior',
+    },
+    {
+        id: 'spa-2',
+        name: 'The Rejuvenation Center',
+        rating: 4.7,
+        reviewCount: 210,
+        location: '1000 Peace Pl, Melbourne',
+        services: ['Body Wraps', 'Sauna', 'Facials'],
+        distance: '4.0 km away',
+        imageUrl: 'https://picsum.photos/seed/spa2/600/400',
+        imageHint: 'tranquil spa room',
+    },
+];

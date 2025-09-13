@@ -13,7 +13,7 @@ export interface Salon {
   imageHint: string;
 }
 
-export type BusinessType = 'Nail Salons' | 'Hair Salons' | 'Beauty Salons' | 'Barbershops' | 'Massage';
+export type BusinessType = 'Nail Salons' | 'Hair Salons' | 'Beauty Salons' | 'Barbershops' | 'Massage' | 'Spas';
 
 export interface BusinessTypeDef {
   name: BusinessType;

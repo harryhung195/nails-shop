@@ -59,6 +59,12 @@ const serviceTypes = {
     'Remedial Massage',
     'Relaxation Massage',
   ],
+  'Spas': [
+    'Sauna',
+    'Steam Room',
+    'Hydrotherapy',
+    'Body Wraps',
+  ],
 };
 
 interface FilterSidebarProps {
