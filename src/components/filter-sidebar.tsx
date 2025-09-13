@@ -51,7 +51,14 @@ const serviceTypes = {
     'Eyebrow Tinting',
     'Makeup',
   ],
-  'Barbershops': []
+  'Barbershops': [],
+  'Massage': [
+    'Deep Tissue',
+    'Swedish Massage',
+    'Hot Stone',
+    'Remedial Massage',
+    'Relaxation Massage',
+  ],
 };
 
 interface FilterSidebarProps {

@@ -152,3 +152,30 @@ export const hairSalons: Salon[] = [
       imageHint: 'makeup application',
     },
   ];
+
+  export const massageSalons: Salon[] = [
+    {
+        id: 'massage-1',
+        name: 'Tranquil Touch Massage',
+        rating: 4.9,
+        reviewCount: 250,
+        location: '700 Serenity St, Sunshine North',
+        services: ['Deep Tissue', 'Swedish Massage', 'Hot Stone'],
+        distance: '1.1 km away',
+        imageUrl: 'https://picsum.photos/seed/massage1/600/400',
+        imageHint: 'massage room',
+    },
+    {
+        id: 'massage-2',
+        name: 'Zen Garden Spa',
+        rating: 4.8,
+        reviewCount: 180,
+        location: '800 Relaxation Rd, Melbourne',
+        services: ['Remedial Massage', 'Relaxation Massage', 'Aromatherapy'],
+        distance: '2.3 km away',
+        imageUrl: 'https://picsum.photos/seed/massage2/600/400',
+        imageHint: 'zen spa',
+    },
+];
+
+export const barbershops: Salon[] = [];

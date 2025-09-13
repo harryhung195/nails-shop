@@ -12,6 +12,7 @@ import {
   Heart,
   Droplet,
   MapPin,
+  Waves,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -29,6 +30,7 @@ const businessTypes: BusinessTypeDef[] = [
     { name: 'Hair Salons', icon: Scissors },
     { name: 'Beauty Salons', icon: Heart },
     { name: 'Barbershops', icon: Droplet },
+    { name: 'Massage', icon: Waves },
 ];
 
 interface HeaderProps {
