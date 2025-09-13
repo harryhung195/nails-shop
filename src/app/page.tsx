@@ -1,7 +1,7 @@
+
 "use client";
 
 import { useState } from 'react';
-import Image from 'next/image';
 import {
   ChevronRight,
   Map,
@@ -16,7 +16,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { salons } from '@/lib/data';
+import { salons, hairSalons } from '@/lib/data';
 import Header from '@/components/layout/header';
 import Footer from '@/components/layout/footer';
 import FilterSidebar from '@/components/filter-sidebar';
@@ -24,13 +24,25 @@ import SalonCard from '@/components/salon-card';
 import AiSuggestion from '@/components/ai-suggestion';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import MapView from '@/components/map-view';
+import type { BusinessType } from '@/lib/types';
+
 
 export default function Home() {
   const [isMapOpen, setMapOpen] = useState(false);
+  const [businessType, setBusinessType] = useState<BusinessType>('Nail Salons');
+
+  const onBusinessTypeChange = (type: BusinessType) => {
+    setBusinessType(type);
+  };
+
+  const currentSalons = businessType === 'Nail Salons' ? salons : hairSalons;
+  const pageTitle = businessType === 'Nail Salons' ? 'Nail Salons in Sunshine North' : 'Hair Salons in Sunshine North';
+  const exploreCount = currentSalons.length;
+
 
   return (
     <div className="flex min-h-screen flex-col">
-      <Header />
+      <Header onBusinessTypeChange={onBusinessTypeChange} />
       <main className="flex-1">
         <div className="container mx-auto px-4 py-8">
           {/* Hero Section */}
@@ -43,10 +55,10 @@ export default function Home() {
               <span>Sunshine North</span>
             </div>
             <h1 className="mt-2 font-headline text-4xl font-bold tracking-tight md:text-5xl">
-              Nail Salons in Sunshine North
+              {pageTitle}
             </h1>
             <p className="mt-4 text-lg text-muted-foreground">
-              Explore 15 nail salons in Sunshine North, Melbourne with prices, reviews and availability.
+              Explore {exploreCount} {businessType.toLowerCase()} in Sunshine North, Melbourne with prices, reviews and availability.
             </p>
           </section>
 
@@ -82,7 +94,7 @@ export default function Home() {
                   </Button>
                 </SheetTrigger>
                 <SheetContent side="left" className="w-[300px] p-0">
-                  <FilterSidebar isMobile />
+                  <FilterSidebar isMobile businessType={businessType} />
                 </SheetContent>
               </Sheet>
             </div>
@@ -91,11 +103,11 @@ export default function Home() {
           {/* Main Content */}
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-4">
             <aside className="hidden lg:col-span-1 lg:block">
-              <FilterSidebar />
+              <FilterSidebar businessType={businessType} />
             </aside>
 
             <section className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3 lg:col-span-3">
-              {salons.map((salon) => (
+              {currentSalons.map((salon) => (
                 <SalonCard key={salon.id} salon={salon} />
               ))}
             </section>
@@ -103,7 +115,7 @@ export default function Home() {
         </div>
       </main>
       <Footer />
-      <MapView open={isMapOpen} onOpenChange={setMapOpen} />
+      <MapView open={isMapOpen} onOpenChange={setMapOpen} salons={currentSalons}/>
     </div>
   );
 }

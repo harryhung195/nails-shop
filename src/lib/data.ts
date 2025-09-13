@@ -1,3 +1,4 @@
+
 import type { Salon } from './types';
 
 export const salons: Salon[] = [
@@ -68,3 +69,61 @@ export const salons: Salon[] = [
     imageHint: 'pedicure spa',
   },
 ];
+
+export const hairSalons: Salon[] = [
+    {
+      id: 'hair-1',
+      name: 'Style Studio',
+      rating: 4.9,
+      reviewCount: 180,
+      location: '200 Style St, Sunshine North',
+      services: ['Cut & Blow Dry', 'Hair Coloring', 'Highlights'],
+      distance: '0.8 km away',
+      imageUrl: 'https://picsum.photos/seed/hair1/600/400',
+      imageHint: 'hair salon interior',
+    },
+    {
+      id: 'hair-2',
+      name: 'Sunshine Hair & Beauty',
+      rating: 4.7,
+      reviewCount: 150,
+      location: '300 Beauty Ave, Sunshine North',
+      services: ['Perms', 'Hair Treatments', 'Cut & Blow Dry'],
+      distance: '1.5 km away',
+      imageUrl: 'https://picsum.photos/seed/hair2/600/400',
+      imageHint: 'hair styling process',
+    },
+    {
+      id: 'hair-3',
+      name: 'The Mane Attraction',
+      rating: 5.0,
+      reviewCount: 220,
+      location: '400 Central Rd, Melbourne',
+      services: ['Hair Coloring', 'Highlights', 'Balayage'],
+      distance: '2.0 km away',
+      imageUrl: 'https://picsum.photos/seed/hair3/600/400',
+      imageHint: 'hair coloring bottles',
+    },
+    {
+      id: 'hair-4',
+      name: 'Golden Shears',
+      rating: 4.8,
+      reviewCount: 190,
+      location: '500 Shear Blvd, Melbourne',
+      services: ['Cut & Blow Dry', 'Beard Trim', 'Hot Shave'],
+      distance: '2.8 km away',
+      imageUrl: 'https://picsum.photos/seed/hair4/600/400',
+      imageHint: 'modern barbershop',
+    },
+    {
+      id: 'hair-5',
+      name: 'Curl Up & Dye',
+      rating: 4.6,
+      reviewCount: 110,
+      location: '600 Curly Ave, Sunshine North',
+      services: ['Perms', 'Hair Coloring', 'Hair Treatments'],
+      distance: '3.2 km away',
+      imageUrl: 'https://picsum.photos/seed/hair5/600/400',
+      imageHint: 'colorful dyed hair',
+    },
+  ];

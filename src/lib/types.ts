@@ -1,3 +1,6 @@
+
+import type { LucideIcon } from 'lucide-react';
+
 export interface Salon {
   id: string;
   name: string;
@@ -8,4 +11,11 @@ export interface Salon {
   distance: string;
   imageUrl: string;
   imageHint: string;
+}
+
+export type BusinessType = 'Nail Salons' | 'Hair Salons' | 'Spas' | 'Barbershops';
+
+export interface BusinessTypeDef {
+  name: BusinessType;
+  icon: LucideIcon;
 }

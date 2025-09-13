@@ -22,18 +22,28 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import type { BusinessType, BusinessTypeDef } from '@/lib/types';
 
-const businessTypes = [
+const businessTypes: BusinessTypeDef[] = [
     { name: 'Nail Salons', icon: Sparkles },
     { name: 'Hair Salons', icon: Scissors },
     { name: 'Spas', icon: Heart },
     { name: 'Barbershops', icon: Droplet },
 ];
 
-export default function Header() {
+interface HeaderProps {
+  onBusinessTypeChange: (type: BusinessType) => void;
+}
+
+export default function Header({ onBusinessTypeChange }: HeaderProps) {
   const [selectedCategory, setSelectedCategory] = useState(businessTypes[0]);
   const Icon = selectedCategory.icon;
     
+  const handleSelect = (type: BusinessTypeDef) => {
+    setSelectedCategory(type);
+    onBusinessTypeChange(type.name);
+  }
+
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container mx-auto flex h-16 items-center px-4">
@@ -60,7 +70,7 @@ export default function Header() {
                 {businessTypes.map((type) => {
                     const ItemIcon = type.icon;
                     return (
-                        <DropdownMenuItem key={type.name} onSelect={() => setSelectedCategory(type)}>
+                        <DropdownMenuItem key={type.name} onSelect={() => handleSelect(type)}>
                             <ItemIcon className="h-4 w-4 mr-2" />
                             {type.name}
                         </DropdownMenuItem>

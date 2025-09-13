@@ -1,3 +1,4 @@
+
 "use client";
 
 import {
@@ -14,13 +15,13 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
-import { salons } from '@/lib/data';
 import type { Salon } from '@/lib/types';
 import { Skeleton } from './ui/skeleton';
 
 interface MapViewProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  salons: Salon[];
 }
 
 const containerStyle = {
@@ -39,7 +40,7 @@ const mapOptions = {
   zoomControl: true,
 };
 
-export default function MapView({ open, onOpenChange }: MapViewProps) {
+export default function MapView({ open, onOpenChange, salons }: MapViewProps) {
   const { isLoaded } = useJsApiLoader({
     id: 'google-map-script',
     googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY!,
@@ -48,13 +49,20 @@ export default function MapView({ open, onOpenChange }: MapViewProps) {
   const [selectedSalon, setSelectedSalon] = useState<Salon | null>(null);
 
   const markers = [
-    { lat: -37.773, lng: 144.8942, id: '1' }, // Sunshine North
-    { lat: -37.765, lng: 144.885, id: '2' }, // Sunshine North
-    { lat: -37.8136, lng: 144.9631, id: '3' }, // Melbourne
-    { lat: -37.815, lng: 144.97, id: '4' }, // Melbourne
-    { lat: -37.77, lng: 144.88, id: '5' }, // Sunshine North
-    { lat: -37.805, lng: 144.95, id: '6' }, // Melbourne
+    { lat: -37.773, lng: 144.8942, id: '1' },
+    { lat: -37.765, lng: 144.885, id: '2' },
+    { lat: -37.8136, lng: 144.9631, id: '3' },
+    { lat: -37.815, lng: 144.97, id: '4' },
+    { lat: -37.77, lng: 144.88, id: '5' },
+    { lat: -37.805, lng: 144.95, id: '6' },
+    { lat: -37.775, lng: 144.89, id: 'hair-1' },
+    { lat: -37.768, lng: 144.882, id: 'hair-2' },
+    { lat: -37.81, lng: 144.96, id: 'hair-3' },
+    { lat: -37.818, lng: 144.975, id: 'hair-4' },
+    { lat: -37.772, lng: 144.888, id: 'hair-5' },
   ];
+
+  const visibleMarkers = markers.filter(marker => salons.some(s => s.id === marker.id));
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -72,7 +80,7 @@ export default function MapView({ open, onOpenChange }: MapViewProps) {
               zoom={12}
               options={mapOptions}
             >
-              {markers.map((marker) => {
+              {visibleMarkers.map((marker) => {
                 const salon = salons.find((s) => s.id === marker.id);
                 if (!salon) return null;
                 return (

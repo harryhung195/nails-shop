@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -24,18 +25,38 @@ import { Slider } from '@/components/ui/slider';
 import { Switch } from '@/components/ui/switch';
 import { Card, CardContent } from '@/components/ui/card';
 import { ScrollArea } from './ui/scroll-area';
+import type { BusinessType } from '@/lib/types';
 
-const serviceTypes = [
-  'Manicure',
-  'Pedicure',
-  'Gel Nails',
-  'Acrylics',
-  'Nail Art',
-  'Dip Powder',
-];
 
-export default function FilterSidebar({ isMobile = false }) {
+const serviceTypes = {
+  'Nail Salons': [
+    'Manicure',
+    'Pedicure',
+    'Gel Nails',
+    'Acrylics',
+    'Nail Art',
+    'Dip Powder',
+  ],
+  'Hair Salons': [
+    'Cut & Blow Dry',
+    'Hair Coloring',
+    'Highlights',
+    'Perms',
+    'Hair Treatments',
+  ],
+  'Spas': [],
+  'Barbershops': []
+};
+
+interface FilterSidebarProps {
+  isMobile?: boolean;
+  businessType: BusinessType;
+}
+
+export default function FilterSidebar({ isMobile = false, businessType }: FilterSidebarProps) {
   const [date, setDate] = useState<Date | undefined>(new Date());
+
+  const currentServiceTypes = serviceTypes[businessType];
 
   const content = (
     <>
@@ -79,7 +100,7 @@ export default function FilterSidebar({ isMobile = false }) {
           <AccordionTrigger>Service types</AccordionTrigger>
           <AccordionContent>
             <div className="space-y-2 pt-2">
-              {serviceTypes.map((service) => (
+              {currentServiceTypes.map((service) => (
                 <div key={service} className="flex items-center space-x-2">
                   <Checkbox id={service} />
                   <Label htmlFor={service} className="font-normal">
