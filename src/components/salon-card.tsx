@@ -33,7 +33,7 @@ export default function SalonCard({ salon }: SalonCardProps) {
       </CardHeader>
       <CardContent className="flex-1 p-4">
         <CardTitle className="mb-2 text-xl font-headline">
-          <Link href="#" className="hover:text-primary transition-colors">{salon.name}</Link>
+          <Link href={`/booking/${salon.id}`} className="hover:text-primary transition-colors">{salon.name}</Link>
         </CardTitle>
         <div className="mb-2 flex items-center gap-2">
           <StarRating rating={salon.rating} />
@@ -54,7 +54,9 @@ export default function SalonCard({ salon }: SalonCardProps) {
       <CardFooter className="p-4 pt-0">
          <div className="flex w-full items-center justify-between">
             <span className="text-sm text-muted-foreground">{salon.distance}</span>
-            <Button>Book Now</Button>
+            <Button asChild>
+                <Link href={`/booking/${salon.id}`}>Book Now</Link>
+            </Button>
          </div>
       </CardFooter>
     </Card>
