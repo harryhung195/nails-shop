@@ -13,6 +13,7 @@ import ServiceSelection from '@/components/booking/service-selection';
 import DateTimePicker from '@/components/booking/date-time-picker';
 import StaffSelection from '@/components/booking/staff-selection';
 import CustomerForm from '@/components/booking/customer-form';
+import PaymentForm from '@/components/booking/payment-form';
 import BookingSummary from '@/components/booking/booking-summary';
 
 export default function BookingPage() {
@@ -85,6 +86,7 @@ export default function BookingPage() {
               onStaffSelect={setSelectedStaff}
             />
             <CustomerForm />
+            <PaymentForm />
           </div>
           <div className="hidden lg:block">
             {/* This column can be used for a summary component on larger screens if needed */}
