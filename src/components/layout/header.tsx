@@ -104,7 +104,9 @@ export default function Header() {
 
           <div className="flex items-center space-x-4 ml-auto">
             <nav className="hidden items-center space-x-2 md:flex">
-              <Button variant="ghost">Sign in</Button>
+              <Button asChild variant="ghost">
+                <Link href="/sign-in">Sign in</Link>
+              </Button>
               <Button>Register</Button>
             </nav>
             <Sheet>
@@ -123,7 +125,9 @@ export default function Header() {
                       </Link>
                   </div>
                   <div className="mt-auto flex flex-col space-y-2 pt-4">
-                      <Button variant="ghost">Sign in</Button>
+                       <Button asChild variant="ghost">
+                        <Link href="/sign-in">Sign in</Link>
+                       </Button>
                       <Button>Register</Button>
                   </div>
                 </div>
@@ -135,5 +139,3 @@ export default function Header() {
     </header>
   );
 }
-
-    
