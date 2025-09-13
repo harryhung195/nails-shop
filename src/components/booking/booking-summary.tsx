@@ -1,3 +1,4 @@
+
 import { Button } from '@/components/ui/button';
 import type { Service, Staff, TimeSlot } from '@/lib/booking-data';
 import { formatDate, formatTime } from '@/lib/utils';
@@ -9,6 +10,7 @@ interface BookingSummaryProps {
   selectedTime: TimeSlot | null;
   selectedStaff: Staff | null;
   totalPrice: number;
+  onConfirm: () => void;
 }
 
 export default function BookingSummary({
@@ -17,6 +19,7 @@ export default function BookingSummary({
   selectedTime,
   selectedStaff,
   totalPrice,
+  onConfirm,
 }: BookingSummaryProps) {
   return (
     <div className="fixed bottom-0 left-0 right-0 z-40 border-t bg-white shadow-t-lg">
@@ -61,7 +64,7 @@ export default function BookingSummary({
               <p className="text-sm text-muted-foreground">Total</p>
               <p className="text-xl font-bold">${totalPrice.toFixed(2)}</p>
             </div>
-            <Button size="lg" className="bg-purple-600 hover:bg-purple-700 w-full md:w-auto">
+            <Button size="lg" className="bg-purple-600 hover:bg-purple-700 w-full md:w-auto" onClick={onConfirm}>
               Confirm Booking
             </Button>
           </div>

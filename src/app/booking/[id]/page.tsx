@@ -1,7 +1,8 @@
+
 "use client";
 
 import { useState } from 'react';
-import { useParams } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
 
 import { salons } from '@/lib/data';
 import { services, staff, timeSlots } from '@/lib/booking-data';
@@ -16,6 +17,7 @@ import BookingSummary from '@/components/booking/booking-summary';
 
 export default function BookingPage() {
   const params = useParams();
+  const router = useRouter();
   const salon = salons.find((s) => s.id === params.id);
 
   const [selectedServices, setSelectedServices] = useState<Service[]>([]);
@@ -30,6 +32,27 @@ export default function BookingPage() {
         : [...prev, service]
     );
   };
+  
+  const handleConfirmBooking = () => {
+    // In a real app, you would handle form validation and submission here.
+    // For this prototype, we'll navigate directly to the confirmation page.
+    const bookingDetails = {
+        salonName: salon?.name,
+        services: selectedServices.map(s => ({name: s.name, duration: s.duration, price: s.price})),
+        date: selectedDate?.toISOString(),
+        time: selectedTime?.time,
+        staff: { name: selectedStaff?.name, imageUrl: selectedStaff?.imageUrl },
+        totalPrice: totalPrice,
+        totalDuration: totalDuration,
+    };
+
+    const query = new URLSearchParams({
+        booking: JSON.stringify(bookingDetails)
+    }).toString();
+    
+    router.push(`/booking/confirmed?${query}`);
+  };
+
 
   const totalDuration = selectedServices.reduce((acc, s) => acc + s.duration, 0);
   const totalPrice = selectedServices.reduce((acc, s) => acc + s.price, 0);
@@ -74,6 +97,7 @@ export default function BookingPage() {
         selectedTime={selectedTime}
         selectedStaff={selectedStaff}
         totalPrice={totalPrice}
+        onConfirm={handleConfirmBooking}
       />
     </div>
   );
