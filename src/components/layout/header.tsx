@@ -2,6 +2,7 @@
 "use client";
 
 import Link from 'next/link';
+import { useState } from 'react';
 import {
   Menu,
   Search,
@@ -22,7 +23,17 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 
+const businessTypes = [
+    { name: 'Nail Salons', icon: Sparkles },
+    { name: 'Hair Salons', icon: Scissors },
+    { name: 'Spas', icon: Heart },
+    { name: 'Barbershops', icon: Droplet },
+];
+
 export default function Header() {
+  const [selectedCategory, setSelectedCategory] = useState(businessTypes[0]);
+  const Icon = selectedCategory.icon;
+    
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container mx-auto flex h-16 items-center px-4">
@@ -40,28 +51,21 @@ export default function Header() {
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost">
-                  <Sparkles className="h-4 w-4 mr-2 text-primary" />
-                  Nail Salons
+                  <Icon className="h-4 w-4 mr-2 text-primary" />
+                  {selectedCategory.name}
                   <ChevronDown className="h-4 w-4 ml-2" />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent>
-                <DropdownMenuItem>
-                  <Sparkles className="h-4 w-4 mr-2" />
-                  Nail Salons
-                </DropdownMenuItem>
-                <DropdownMenuItem>
-                  <Scissors className="h-4 w-4 mr-2" />
-                  Hair Salons
-                </DropdownMenuItem>
-                <DropdownMenuItem>
-                  <Heart className="h-4 w-4 mr-2" />
-                  Spas
-                </DropdownMenuItem>
-                <DropdownMenuItem>
-                  <Droplet className="h-4 w-4 mr-2" />
-                  Barbershops
-                </DropdownMenuItem>
+                {businessTypes.map((type) => {
+                    const ItemIcon = type.icon;
+                    return (
+                        <DropdownMenuItem key={type.name} onSelect={() => setSelectedCategory(type)}>
+                            <ItemIcon className="h-4 w-4 mr-2" />
+                            {type.name}
+                        </DropdownMenuItem>
+                    );
+                })}
               </DropdownMenuContent>
             </DropdownMenu>
 
