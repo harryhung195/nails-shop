@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from 'next/link';
@@ -9,6 +10,7 @@ import {
   Scissors,
   Droplet,
   Heart,
+  MapPin,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -63,6 +65,34 @@ export default function Header() {
               </DropdownMenuContent>
             </DropdownMenu>
 
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost">
+                  <MapPin className="h-4 w-4 mr-2 text-primary" />
+                  Sunshine North
+                  <ChevronDown className="h-4 w-4 ml-2" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent>
+                <DropdownMenuItem>
+                  <MapPin className="h-4 w-4 mr-2" />
+                  Sunshine North
+                </DropdownMenuItem>
+                <DropdownMenuItem>
+                  <MapPin className="h-4 w-4 mr-2" />
+                  Melbourne
+                </DropdownMenuItem>
+                <DropdownMenuItem>
+                  <MapPin className="h-4 w-4 mr-2" />
+                  Sydney
+                </DropdownMenuItem>
+                <DropdownMenuItem>
+                  <MapPin className="h-4 w-4 mr-2" />
+                  Brisbane
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+
             <div className="relative w-full max-w-sm">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
@@ -105,3 +135,5 @@ export default function Header() {
     </header>
   );
 }
+
+    
