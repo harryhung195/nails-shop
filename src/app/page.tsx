@@ -16,7 +16,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { salons, hairSalons } from '@/lib/data';
+import { salons, hairSalons, beautySalons } from '@/lib/data';
 import Header from '@/components/layout/header';
 import Footer from '@/components/layout/footer';
 import FilterSidebar from '@/components/filter-sidebar';
@@ -35,8 +35,21 @@ export default function Home() {
     setBusinessType(type);
   };
 
-  const currentSalons = businessType === 'Nail Salons' ? salons : hairSalons;
-  const pageTitle = businessType === 'Nail Salons' ? 'Nail Salons in Sunshine North' : 'Hair Salons in Sunshine North';
+  const getCurrentSalons = () => {
+    switch (businessType) {
+      case 'Nail Salons':
+        return salons;
+      case 'Hair Salons':
+        return hairSalons;
+      case 'Beauty Salons':
+        return beautySalons;
+      default:
+        return salons;
+    }
+  }
+
+  const currentSalons = getCurrentSalons();
+  const pageTitle = `${businessType} in Sunshine North`;
   const exploreCount = currentSalons.length;
 
 

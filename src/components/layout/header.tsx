@@ -9,8 +9,8 @@ import {
   Sparkles,
   ChevronDown,
   Scissors,
-  Droplet,
   Heart,
+  Droplet,
   MapPin,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -27,7 +27,7 @@ import type { BusinessType, BusinessTypeDef } from '@/lib/types';
 const businessTypes: BusinessTypeDef[] = [
     { name: 'Nail Salons', icon: Sparkles },
     { name: 'Hair Salons', icon: Scissors },
-    { name: 'Spas', icon: Heart },
+    { name: 'Beauty Salons', icon: Heart },
     { name: 'Barbershops', icon: Droplet },
 ];
 

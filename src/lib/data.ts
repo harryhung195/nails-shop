@@ -127,3 +127,28 @@ export const hairSalons: Salon[] = [
       imageHint: 'colorful dyed hair',
     },
   ];
+
+  export const beautySalons: Salon[] = [
+    {
+      id: 'beauty-1',
+      name: 'Radiant Beauty Spa',
+      rating: 4.9,
+      reviewCount: 195,
+      location: '150 Glow Up Ln, Sunshine North',
+      services: ['Facials', 'Waxing', 'Lash Lifts'],
+      distance: '0.9 km away',
+      imageUrl: 'https://picsum.photos/seed/beauty1/600/400',
+      imageHint: 'spa interior',
+    },
+    {
+      id: 'beauty-2',
+      name: 'The Beauty Spot',
+      rating: 4.8,
+      reviewCount: 170,
+      location: '250 Glamour Way, Sunshine North',
+      services: ['Eyebrow Tinting', 'Facials', 'Makeup'],
+      distance: '1.8 km away',
+      imageUrl: 'https://picsum.photos/seed/beauty2/600/400',
+      imageHint: 'makeup application',
+    },
+  ];

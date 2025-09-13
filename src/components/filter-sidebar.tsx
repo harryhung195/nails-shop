@@ -44,7 +44,13 @@ const serviceTypes = {
     'Perms',
     'Hair Treatments',
   ],
-  'Spas': [],
+  'Beauty Salons': [
+    'Facials',
+    'Waxing',
+    'Lash Lifts',
+    'Eyebrow Tinting',
+    'Makeup',
+  ],
   'Barbershops': []
 };
 
